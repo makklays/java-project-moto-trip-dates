@@ -4,56 +4,37 @@ server:
 spring:
   application:
     name: java-project-moto-trip-dates
-
-  # 1. Настройки блокирующего пула JDBC (для Spring Data JPA: Users, Riders, Matches)
   datasource:
-    url: jdbc:postgresql://localhost:5432/motodb
-    username: postgres
-    password: your_secure_password
+    url: jdbc:postgresql://ep-curly-tree-bgztp11g.c-9.eu-central-1.aws.neon.tech/neondb?sslmode=require
+    username: neondb_owner
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
-
   jpa:
-    # Важно: используем диалект Hibernate Spatial для корректной работы PostGIS типов в JPA
-    database-platform: org.hibernate.spatial.dialect.postgis.PostgisPG95Dialect
     hibernate:
-      ddl-auto: validate # Структуру таблиц строго контролирует Flyway миграциями
-    show-sql: true
+      ddl-auto: none  #validate
     properties:
       hibernate:
-        format_sql: true
-
-  # 2. Настройки реактивного пула R2DBC (для WebFlux: Live-tracking координат)
-  r2dbc:
-    url: r2dbc:postgresql://localhost:5432/motodb
-    username: postgres
-    password: your_secure_password
-    pool:
-      initial-size: 10
-      max-size: 50
-
-  # 3. Настройки Flyway миграций
+        dialect: org.hibernate.dialect.PostgreSQLDialect
   flyway:
     enabled: true
-    baseline-on-migrate: true
-    locations: classpath:db/migration
+  config:
+    import: optional:file:.env[.properties]
 
-# 4. Кастомные настройки безопасности (JWT)
+# Кастомные настройки безопасности (JWT)
 app:
   jwt:
     # Секретный ключ для подписи токенов (минимум 256 бит / 32 символа)
-    secret: "your_super_secret_key_for_moto_trip_dates_backend_2026"
+    secret: "${JWT_SECRET}"
     # Время жизни Access Token (например, 15 минут в миллисекундах)
     access-expiration-ms: 900000
     # Время жизни Refresh Token (например, 30 дней в миллисекундах)
     refresh-expiration-ms: 2592000000
-
-  s3:
-    endpoint: "http://localhost:9000" # Локальный адрес MinIO API из docker-compose
-    access-key: "minio_admin"
-    secret-key: "minio_secure_password"
-    region: "us-east-1"               # Для MinIO можно указать любой регион
-    bucket-name: "moto-user-photos"   # Имя папки (бакета) для картинок
-    public-url-prefix: "http://localhost:9000" # Префикс, который приклеится к URL фото
+  r2:
+    endpoint: "https://${ACCOUNT_ID}.r2.cloudflarestorage.com"
+    access-key: "${ACCESS_KEY_ID}"
+    secret-key: "${SECRET_ACCESS_KEY}"
+    bucket-name: "mototripdates-photos"
+    public-url: "${PUBLIC_URL}"
 
 # Настройки логирования (с эмодзи для удобства отладки)
 logging:
