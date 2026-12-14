@@ -1,5 +1,5 @@
--- V13__create_chats_table.sql
--- Migration #13: create table chats
+-- V14__create_chats_table.sql
+-- Migration #14: create table chats
 
 -- Таблица чат-комнат (комната для мэтча или комната для клуба)
 CREATE TABLE IF NOT EXISTS chats
@@ -14,4 +14,6 @@ CREATE TABLE IF NOT EXISTS chats
 
     created_at  TIMESTAMP WITH TIME ZONE DEFAULT now()
 );
+
+CREATE INDEX idx_chats_last_message ON chats(last_message_at DESC NULLS LAST);
 

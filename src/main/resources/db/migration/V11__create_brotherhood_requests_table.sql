@@ -1,5 +1,5 @@
--- V10__create_brotherhood_requests_table.sql
--- Migration #10: create table for motorcycle brotherhood requests (clubs)
+-- V11__create_brotherhood_requests_table.sql
+-- Migration #11: create table for motorcycle brotherhood requests (clubs)
 
 -- Creating table 'brotherhood_requests' for join requests (for PRIVATE clubs)
 CREATE TABLE IF NOT EXISTS brotherhood_requests

@@ -17,3 +17,5 @@ CREATE TABLE IF NOT EXISTS user_photos
     updated_at  TIMESTAMP WITH TIME ZONE DEFAULT now()
 );
 
+CREATE INDEX idx_user_photos_user_order ON user_photos(user_id, display_order);
+

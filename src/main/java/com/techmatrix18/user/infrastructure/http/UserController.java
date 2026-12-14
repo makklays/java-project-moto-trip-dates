@@ -1,6 +1,7 @@
 package com.techmatrix18.user.infrastructure.http;
 
 import com.techmatrix18.user.application.command.RegisterUserCommand;
+import com.techmatrix18.user.application.command.UpdateUserCommand;
 import com.techmatrix18.user.application.port.in.*;
 import com.techmatrix18.user.application.query.*;
 import com.techmatrix18.user.domain.model.User;
@@ -32,6 +33,7 @@ public class UserController {
     private final GetPublicProfileUseCase getPublicProfileUseCase;
     private final GetNearbyUsersUseCase getNearbyUsersUseCase;
     private final FindUserByEmailUseCase findUserByEmailUseCase;
+    private final UpdateUserUseCase updateUserUseCase;
 
     // Внедряем все Use Cases через единственный конструктор
     public UserController(
@@ -40,13 +42,15 @@ public class UserController {
             SearchUsersUseCase searchUsersUseCase,
             GetPublicProfileUseCase getPublicProfileUseCase,
             GetNearbyUsersUseCase getNearbyUsersUseCase,
-            FindUserByEmailUseCase findUserByEmailUseCase) {
+            FindUserByEmailUseCase findUserByEmailUseCase,
+            UpdateUserUseCase updateUserUseCase) {
         this.registerUserUseCase = registerUserUseCase;
         this.getUserUseCase = getUserUseCase;
         this.searchUsersUseCase = searchUsersUseCase;
         this.getPublicProfileUseCase = getPublicProfileUseCase;
         this.getNearbyUsersUseCase = getNearbyUsersUseCase;
         this.findUserByEmailUseCase = findUserByEmailUseCase;
+        this.updateUserUseCase = updateUserUseCase;
     }
 
     /**
@@ -159,6 +163,30 @@ public class UserController {
             .map(user -> ResponseEntity.ok(UserResponse.fromDomain(user)))
             // Если пользователь с таким email отсутствует, отдаем 404
             .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    /**
+     * PUT /api/v1/users/{id}
+     * Обновление профиля пользователя
+     */
+    @PutMapping("/{id}")
+    public ResponseEntity<UserResponse> updateUser(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateUserRequest request) {
+
+        UpdateUserCommand command = new UpdateUserCommand(
+                id,
+                request.username(),
+                request.mobile(),
+                request.nickname(),
+                request.gender(),
+                request.birthDate(),
+                request.bio(),
+                request.datingStatus() != null ? request.datingStatus().name() : null
+        );
+
+        User updatedUser = updateUserUseCase.execute(command);
+        return ResponseEntity.ok(UserResponse.fromDomain(updatedUser));
     }
 }
 

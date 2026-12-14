@@ -1,5 +1,5 @@
--- V11__create_sos_alerts_table.sql
--- Migration #11: create table for motorcycle sos alerts
+-- V12__create_sos_alerts_table.sql
+-- Migration #12: create table for motorcycle sos alerts
 
 -- Creating table 'sos_alerts' for sos alerts
 CREATE TABLE IF NOT EXISTS sos_alerts

@@ -1,5 +1,5 @@
--- V9__create_brotherhood_members_table.sql
--- Migration #9: create table for motorcycle brotherhood members (clubs)
+-- V10__create_brotherhood_members_table.sql
+-- Migration #10: create table for motorcycle brotherhood members (clubs)
 
 -- Creating table 'brotherhood_members' for club hierarchy and membership
 CREATE TABLE IF NOT EXISTS brotherhood_members

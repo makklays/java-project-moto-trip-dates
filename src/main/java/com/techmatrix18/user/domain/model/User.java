@@ -79,8 +79,12 @@ public class User {
     /**
      * Updates profile data related to motorcycle dating.
      */
-    public void updateDatingProfile(String nickname, String gender, LocalDate birthDate,
-                                    String bio, String datingStatus) {
+    public void updateDatingProfile(String username, String mobile, String nickname, String gender,
+                              LocalDate birthDate, String bio, String datingStatus) {
+        if (username != null && !username.isBlank()) {
+            this.username = username;
+        }
+        this.mobile = mobile;
         this.nickname = nickname;
         this.gender = gender;
         this.birthDate = birthDate;

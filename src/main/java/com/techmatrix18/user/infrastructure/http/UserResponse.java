@@ -3,6 +3,7 @@ package com.techmatrix18.user.infrastructure.http;
 import com.techmatrix18.user.domain.model.DatingStatus;
 import com.techmatrix18.user.domain.model.User;
 import java.time.Instant;
+import java.time.LocalDate;
 
 /**
  * UserResponse
@@ -21,6 +22,7 @@ public record UserResponse(
         String mobile,
         String nickname,
         String gender,
+        LocalDate birthDate,
         String avatarUrl,
         String bio,
         DatingStatus datingStatus,
@@ -35,6 +37,7 @@ public record UserResponse(
                 user.getMobile(),
                 user.getNickname(),
                 user.getGender(),
+                user.getBirthDate(),
                 user.getAvatarUrl(),
                 user.getBio(),
                 user.getDatingStatus() != null ? DatingStatus.valueOf(user.getDatingStatus()) : DatingStatus.DRIVER,

@@ -1,5 +1,5 @@
--- V8__create_brotherhoods_table.sql
--- Migration #8: create table for motorcycle brotherhoods (clubs)
+-- V9__create_brotherhoods_table.sql
+-- Migration #9: create table for motorcycle brotherhoods (clubs)
 
 -- Creating table 'brotherhoods' for storing club metadata
 CREATE TABLE IF NOT EXISTS brotherhoods
@@ -18,9 +18,9 @@ CREATE TABLE IF NOT EXISTS brotherhoods
     created_at    TIMESTAMP WITH TIME ZONE DEFAULT now(),
     updated_at    TIMESTAMP WITH TIME ZONE DEFAULT now(),
 
-    CONSTRAINT uk_brotherhoods_name UNIQUE (name)
+    CONSTRAINT uk_brotherhoods_title UNIQUE (title)
 );
 
--- Index for searching clubs by name
-CREATE INDEX idx_brotherhoods_name ON brotherhoods(name);
+-- Index for searching clubs by title
+CREATE INDEX idx_brotherhoods_title ON brotherhoods(title);
 
