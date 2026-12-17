@@ -23,10 +23,10 @@ public class UserPhotoStorageAdapter {
 
     private final S3Client s3Client;
 
-    @Value("${app.s3.bucket-name}")
+    @Value("${app.r2.bucket-name}")
     private String bucketName;
 
-    @Value("${app.s3.public-url-prefix}")
+    @Value("${app.r2.public-url-prefix}")
     private String publicUrlPrefix;
 
     public UserPhotoStorageAdapter(S3Client s3Client) {

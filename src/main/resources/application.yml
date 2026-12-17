@@ -35,6 +35,8 @@ app:
     secret-key: "${SECRET_ACCESS_KEY}"
     bucket-name: "mototripdates-photos"
     public-url: "${PUBLIC_URL}"
+    public-url-prefix: "${PUBLIC_URL}"
+    region: "auto"
 
 # Настройки логирования (с эмодзи для удобства отладки)
 logging:

@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS chats
     -- ID сущности, к которой привязан чат (например, ID brotherhoods или ID поездки). NULL для дейтинга.
     source_id   BIGINT,
 
+    last_message_at TIMESTAMP WITH TIME ZONE,
     created_at  TIMESTAMP WITH TIME ZONE DEFAULT now()
 );
 

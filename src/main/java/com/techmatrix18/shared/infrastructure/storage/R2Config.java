@@ -12,7 +12,7 @@ import software.amazon.awssdk.services.s3.S3Configuration;
 import java.net.URI;
 
 /**
- * S3Config - Configuration class for initializing the Amazon S3 Client
+ * R2Config - Configuration class for initializing the Cloud Flare R2 client with AWS SDK v2.
  * bean with support for local MinIO overrides during development.
  *
  * @author Alexander Kuziv <makklays@gmail.com>
@@ -22,28 +22,28 @@ import java.net.URI;
  */
 
 @Configuration
-public class S3Config {
+public class R2Config {
 
-    @Value("${app.s3.endpoint:#{null}}")
+    @Value("${app.r2.endpoint:#{null}}")
     private String endpoint;
 
-    @Value("${app.s3.access-key}")
+    @Value("${app.r2.access-key}")
     private String accessKey;
 
-    @Value("${app.s3.secret-key}")
+    @Value("${app.r2.secret-key}")
     private String secretKey;
 
-    @Value("${app.s3.region}")
+    @Value("${app.r2.region}")
     private String region;
 
     /**
-     * Creates and configures the S3Client instance.
+     * Creates and configures the R2Client instance.
      * Integrates path-style routing if a local endpoint wrapper is present.
      *
-     * @return configured S3Client instance
+     * @return configured R2Client instance
      */
     @Bean
-    public S3Client s3Client() {
+    public S3Client r2Client() {
         var credentials = AwsBasicCredentials.create(accessKey, secretKey);
         var builder = S3Client.builder()
                 .credentialsProvider(StaticCredentialsProvider.create(credentials))
